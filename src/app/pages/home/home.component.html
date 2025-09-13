@@ -1,0 +1,206 @@
+<div class="home-container">
+  
+    <div class="header-container">
+        <h1 class="page-title">
+        <span class="material-icons">sports_soccer</span> Bienvenue sur la page du Tournoi
+        </h1>
+        <p class="subtitle">Aperçu rapide du classement, des matchs et des statistiques.</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+        <div class="card">
+            <h2>
+            <span class="material-icons me-2">live_tv</span>
+            Match en cours
+            </h2>
+            <div class="live-match-header">
+            <div class="team-info-header">
+                <img [src]="matchEnCours.equipeA.logo" class="team-logo-large">
+                <div class="team-details">
+                <h4 class="team-name">{{ matchEnCours.equipeA.nom }}</h4>
+                <p class="team-meta">{{ matchEnCours.equipeA.formation }}</p>
+                </div>
+            </div>
+            <span class="live-score">{{ matchEnCours.score }}</span>
+            <div class="team-info-header">
+                <img [src]="matchEnCours.equipeB.logo" class="team-logo-large">
+                <div class="team-details text-end">
+                <h4 class="team-name">{{ matchEnCours.equipeB.nom }}</h4>
+                <p class="team-meta">{{ matchEnCours.equipeB.formation }}</p>
+                </div>
+            </div>
+            </div>
+            <p class="arbitre-info">
+            <span class="material-icons">person</span> Arbitre : {{ matchEnCours.arbitre }}
+            </p>
+
+            <div class="row player-lists mt-4">
+            <div class="col-6">
+                <h5 class="detail-title"><span class="material-icons">groups</span> Joueurs ({{ matchEnCours.equipeA.nom }})</h5>
+                <ul class="player-list">
+                <li *ngFor="let joueur of matchEnCours.equipeA.joueurs">
+                    {{ joueur }}
+                </li>
+                </ul>
+            </div>
+            <div class="col-6">
+                <h5 class="detail-title"><span class="material-icons">groups</span> Joueurs ({{ matchEnCours.equipeB.nom }})</h5>
+                <ul class="player-list">
+                <li *ngFor="let joueur of matchEnCours.equipeB.joueurs">
+                    {{ joueur }}
+                </li>
+                </ul>
+            </div>
+            </div>
+
+            <div class="match-details-grid mt-4">
+            <div class="detail-card">
+                <h5 class="detail-title"><span class="material-icons">sports_soccer</span> Buteurs</h5>
+                <ul class="detail-list">
+                <li *ngFor="let buteur of matchEnCours.buteurs">
+                    {{ buteur.buteur }} <span class="minute">({{ buteur.minute }}')</span>
+                </li>
+                </ul>
+            </div>
+            <div class="detail-card">
+                <h5 class="detail-title"><span class="material-icons">report</span> Cartons</h5>
+                <ul class="detail-list">
+                <li *ngFor="let carton of matchEnCours.cartons">
+                    <span class="card-icon" [class.yellow-card]="carton.couleur === 'jaune'" [class.red-card]="carton.couleur === 'rouge'"></span>
+                    {{ carton.joueur }} <span class="minute">({{ carton.minute }}')</span>
+                </li>
+                </ul>
+            </div>
+            </div>
+        </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <h2>
+                <span class="material-icons me-2">leaderboard</span>
+                Classement (Top 5)
+                </h2>
+                <div class="table-container">
+                <table class="table-classement">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Équipe</th>
+                        <th>MJ</th>
+                        <th>Résultats</th>
+                        <th>BM</th>
+                        <th>BE</th>
+                        <th>DB</th>
+                        <th>Pts</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let equipe of classementApercu; let i = index" @listAnimation>
+                        <td>{{ i + 1 }}</td>
+                        <td>
+                        <img [src]="equipe.logo" class="team-logo-small me-2">
+                        {{ equipe.equipe }}
+                        </td>
+                        <td>{{ equipe.matchsJoues }}</td>
+                        <td>
+                        <div class="d-flex">
+                            <span *ngFor="let res of equipe.derniersResultats" class="result-badge" [class.win]="res === 'V'" [class.draw]="res === 'N'" [class.loss]="res === 'D'">{{ res }}</span>
+                        </div>
+                        </td>
+                        <td>{{ equipe.butsMarques }}</td>
+                        <td>{{ equipe.butsEncaisses }}</td>
+                        <td>{{ equipe.differenceButs }}</td>
+                        <td>{{ equipe.points }}</td>
+                    </tr>
+                    </tbody>
+                </table>
+                </div>
+                <div class="mt-4 text-center">
+                <a routerLink="/classement" class="btn-more">Voir le classement complet</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+        <div class="card carousel-card" #upcomingCarousel>
+            <h2>
+            <span class="material-icons me-2">schedule</span>
+            Matchs à venir
+            </h2>
+            
+            <div class="carousel-container">
+            <div class="carousel-wrapper">
+                <div *ngFor="let match of matchsAVenir" class="carousel-item" #upcomingItems>
+                <div class="match-info">
+                    <h5>{{ match.equipe1 }} vs {{ match.equipe2 }}</h5>
+                    <p class="text-secondary mb-0">
+                    <span class="material-icons">calendar_today</span>
+                    <small>{{ match.date }} à {{ match.heure }}</small>
+                    </p>
+                </div>
+                <div class="team-logos">
+                    <img [src]="match.logo1" class="team-logo-small">
+                    <span class="vs-text mx-3">vs</span>
+                    <img [src]="match.logo2" class="team-logo-small">
+                </div>
+                </div>
+            </div>
+            <button class="carousel-nav prev" (click)="manualSlide('prev', 'upcoming')">
+                <span class="material-icons">chevron_left</span>
+            </button>
+            <button class="carousel-nav next" (click)="manualSlide('next', 'upcoming')">
+                <span class="material-icons">chevron_right</span>
+            </button>
+            </div>
+
+            <div class="mt-4 text-center">
+            <a routerLink="/matchs" class="btn-more">Voir tous les matchs</a>
+            </div>
+            <p></p>
+        </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+        <div class="card carousel-card" #resultsCarousel>
+            <h2>
+            <span class="material-icons me-2">history</span>
+            Derniers résultats
+            </h2>
+            
+            <div class="carousel-container">
+            <div class="carousel-wrapper">
+                <div *ngFor="let match of matchsPasses" class="carousel-item" #resultsItems>
+                <div class="d-flex align-items-center mb-2">
+                    <img [src]="match.logo1" class="team-logo-small me-2">
+                    <h5 class="mb-0">{{ match.equipe1 }}</h5>
+                    <span class="mx-2 text-muted">vs</span>
+                    <h5 class="mb-0">{{ match.equipe2 }}</h5>
+                    <img [src]="match.logo2" class="team-logo-small ms-2">
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <p class="match-score">{{ match.score }}</p>
+                    <p class="mb-0"><small class="text-secondary">{{ match.date }}</small></p>
+                </div>
+                </div>
+            </div>
+            <button class="carousel-nav prev" (click)="manualSlide('prev', 'results')">
+                <span class="material-icons">chevron_left</span>
+            </button>
+            <button class="carousel-nav next" (click)="manualSlide('next', 'results')">
+                <span class="material-icons">chevron_right</span>
+            </button>
+            </div>
+
+            <div class="mt-4 text-center">
+            <a routerLink="/matchs" class="btn-more">Voir tous les matchs</a>
+            </div>
+            <p></p>
+        </div>
+        </div>
+        <p></p>
+    </div>
+</div>
